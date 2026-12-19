@@ -4,9 +4,6 @@ from pathlib import Path
 import pandas as pd
 import requests
 
-# --- Paths -------------------------------------------------------------------
-# Same convention as the earlier scripts: paths relative to this file, so
-# the script works from any clone of the repo.
 REPO_ROOT = Path(__file__).resolve().parent
 RAW_DIR = REPO_ROOT / "data" / "raw"
 PROCESSED_DIR = REPO_ROOT / "data" / "processed"
@@ -15,9 +12,7 @@ CLEAN_FILE = PROCESSED_DIR / "ttc_delays_clean.csv"
 WEATHER_FILE = RAW_DIR / "toronto_weather_hourly.csv"
 OUT_FILE = PROCESSED_DIR / "ttc_delays_weather.csv"
 
-# --- Weather download settings ------------------------------------------------
-# Open-Meteo's archive endpoint serves historical (reanalysis) weather.
-# No key, no account. Docs: https://open-meteo.com/en/docs/historical-weather-api
+# --- Weather download settings ----
 API_URL = "https://archive-api.open-meteo.com/v1/archive"
 PARAMS = {
     "latitude": 43.65,          # downtown Toronto
