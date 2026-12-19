@@ -4,9 +4,6 @@ from pathlib import Path
 
 import pandas as pd
 
-# A delay longer than this (minutes) cannot be real: the TTC does not log a
-# single 3+ hour subway delay, and the file's worst entries (up to 900 min)
-# are typos. 34 rows sit above this line.
 MAX_PLAUSIBLE_DELAY_MIN = 180
 
 INPUT_DEFAULT = Path("data/raw/ttc_delays_combined.csv")
@@ -15,8 +12,7 @@ OUTPUT_DEFAULT = Path("data/processed/ttc_delays_clean.csv")
 # ---------------------------------------------------------------------------
 # Station cleaning
 # ---------------------------------------------------------------------------
-# "VAUGHAN MC" is the TTC's own abbreviation for Vaughan Metropolitan Centre,
-# the Line 1 terminus. Expand it so it matches the full name.
+# "VAUGHAN MC" is the TTC's own abbreviation for Vaughan Metropolitan Centre
 VAUGHAN_MC = re.compile(r"\bVAUGHAN MC\b")
 
 # Sheppard-Yonge appears with hyphens, spaces, and "SHEPPARD YONGE".
