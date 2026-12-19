@@ -2,10 +2,6 @@ from pathlib import Path
 
 import pandas as pd
 
-# --- Paths -----------------------------------------------------------------
-# __file__ is this script's location; the repo root is the folder it sits in.
-# Using paths relative to the script (not hardcoded absolute paths) means
-# the script works on any machine, including a fresh clone of your repo.
 REPO_ROOT = Path(__file__).resolve().parent
 RAW_DIR = REPO_ROOT / "data" / "raw"
 
@@ -13,9 +9,6 @@ FILE_2024 = RAW_DIR / "ttc-subway-delay-data-2024.xlsx"
 FILE_2025 = RAW_DIR / "TTC_Subway_Delay_Data_since_2025.csv"
 OUT_FILE = RAW_DIR / "ttc_delays_combined.csv"
 
-# The 10 columns both files share. The CSV has one extra column, `_id`,
-# which is just a row number from the open-data portal -- we drop it so
-# the two files line up exactly before stacking them.
 COLUMNS = [
     "Date",
     "Time",
@@ -69,19 +62,12 @@ def main() -> None:
     df = pd.concat([df_2024, df_2025], ignore_index=True)
 
     # Build one proper timestamp from the separate Date and Time columns.
-    # Time is text like "02:10"; combining it with Date gives e.g.
-    # 2025-01-01 02:10:00, which is what you need for time-based splits
-    # and for joining hourly weather later.
     df["datetime"] = pd.to_datetime(
         df["Date"].astype(str) + " " + df["Time"].astype(str)
     )
     df = df.sort_values("datetime").reset_index(drop=True)
 
-    # --- Save the combined raw file -----------------------------------------
-    # This is still "raw" data -- we have only stacked and sorted it, not
-    # cleaned it. Cleaning (dropping bad rows, standardising station and
-    # line names) is a separate, later step, and keeping raw separate from
-    # cleaned means you can always re-do cleaning from this file.
+    # Save the combined raw file
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(OUT_FILE, index=False)
     print(f"\nSaved combined file: {OUT_FILE} ({len(df):,} rows)")
