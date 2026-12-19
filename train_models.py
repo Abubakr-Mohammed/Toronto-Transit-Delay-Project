@@ -1,38 +1,3 @@
-"""
-train_models.py — Weekend 2, Day 2: modelling
-
-Goal: how well can we predict TTC subway delays, and do weather
-or events actually help?
-
-Two tasks:
-  Task A (regression)     — predict Min Delay (how many minutes)
-  Task B (classification) — predict whether Min Delay > 5 minutes
-
-Method, and why:
-  * Time-based split: train on Jan 2024 – Aug 2026, test on
-    Sep – Oct 2026. Never shuffle time-series data — a random
-    split lets the model peek at the future (leakage).
-  * Baselines first: a model that always guesses the average
-    (Task A) or always guesses "not over 5" (Task B). Every real
-    model has to beat these to be worth anything.
-  * Model ladder: Linear/Logistic Regression -> Random Forest
-    -> XGBoost, simple to powerful.
-  * Ablation: run each model on base features, then +weather,
-    then +weather+events. The change in score is exactly what
-    each feature group contributes — no guessing.
-
-Deliberately excluded features:
-  * Min Gap — only known after the incident ends (leakage).
-  * Code (delay cause) — borderline: arguably known when the
-    incident is logged. Excluded for now; a good later experiment.
-  * Station — 1,400+ spellings, too high-cardinality for a first
-    pass. Also a good later experiment (e.g. top-20 stations).
-
-Reads:  data/processed/ttc_delays_weather_events.csv
-Writes: reports/model_results.csv
-        reports/feature_importances.csv
-"""
-
 import os
 
 import numpy as np
