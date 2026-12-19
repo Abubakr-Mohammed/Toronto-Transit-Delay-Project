@@ -17,15 +17,11 @@ from sklearn.metrics import (
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-# XGBoost is optional: if it is not installed, the script still runs
-# and tells you what to install.
 try:
     from xgboost import XGBClassifier, XGBRegressor
 
     HAS_XGB = True
 except Exception:
-    # ImportError if not installed; XGBoostError on macOS when the
-    # OpenMP runtime (libomp) is missing — fix: brew install libomp
     HAS_XGB = False
     print("XGBoost unavailable — skipping it. "
           "Install with: pip install xgboost (macOS also needs: brew install libomp)")
